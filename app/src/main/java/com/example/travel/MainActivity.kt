@@ -80,6 +80,7 @@ class MainActivity : ComponentActivity() {
                 R.string.england_description
             }
 
+            Spacer(modifier = Modifier.height(50.dp))
             Image(
                 painter = painterResource(image),
                 contentDescription = stringResource(R.string.new_york),
@@ -132,7 +133,7 @@ class MainActivity : ComponentActivity() {
                     Text("Next")
                 }
             }
-            Text(text = estado.toString())
+
         }
     }
 
