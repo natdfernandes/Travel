@@ -23,6 +23,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -49,9 +53,24 @@ class MainActivity : ComponentActivity() {
     @Composable
     fun Travel() {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            var estado by remember { mutableStateOf(0) }
+
+            val image = if(estado == 0){
+                R.drawable.new_york
+            } else if (estado == 1){
+                R.drawable.eiffel
+            } else {
+                R.drawable.england
+            }
+
+            val descricao = if(estado == 0){
+                R.string.new_york
+            } else{
+                R.string.eifel
+            }
 
             Image(
-                painter = painterResource(R.drawable.new_york),
+                painter = painterResource(image),
                 contentDescription = stringResource(R.string.new_york),
                 modifier = Modifier
                     .shadow(8.dp)
@@ -59,10 +78,14 @@ class MainActivity : ComponentActivity() {
                     .size(300.dp)
             )
             Spacer(modifier = Modifier.height(60.dp))
-            Text(text = stringResource(R.string.new_york), color = Color.Black, fontSize = 24.sp, modifier = Modifier .width(300.dp) .height(100.dp) .background(color = Color.LightGray, shape = RoundedCornerShape(12.dp)).padding(12.dp), textAlign = TextAlign.Center)
+            Text(text = stringResource(descricao), color = Color.Black, fontSize = 24.sp, modifier = Modifier .width(300.dp) .height(100.dp) .background(color = Color.LightGray, shape = RoundedCornerShape(12.dp)).padding(12.dp), textAlign = TextAlign.Center)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                 Button(
-                    onClick = {},
+                    onClick = {
+                        if (estado>0){
+                            estado --
+                        }
+                    },
                     modifier = Modifier.width(130.dp),
                     colors = ButtonDefaults.buttonColors(contentColor = Color.LightGray)
                 ) {
@@ -70,15 +93,18 @@ class MainActivity : ComponentActivity() {
                 }
                 Spacer(modifier = Modifier.width(30.dp))
                 Button(
-                    onClick = { },
+                    onClick = {
+                       if (estado <2){
+                           estado++
+                       }
+                    } ,
                     modifier = Modifier.width(130.dp),
                     colors = ButtonDefaults.buttonColors(contentColor = Color.LightGray)
                 ) {
                     Text("Next")
                 }
             }
-
-
+            Text(text = estado.toString())
         }
     }
 
