@@ -6,13 +6,18 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
@@ -40,24 +45,30 @@ class MainActivity : ComponentActivity() {
     @Composable
     fun Travel() {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(modifier = Modifier
-                .size(60.dp)
-            )
 
             Image(
                 painter = painterResource(R.drawable.new_york),
                 contentDescription = stringResource(R.string.new_york),
                 modifier = Modifier
-                    .size(150.dp)
+                    .padding(40.dp)
+                    .background(Color.Green)
             )
             Spacer(modifier = Modifier.height(60.dp))
             Text(text = stringResource(R.string.new_york), color = Color.Black, fontSize = 24.sp)
-            Button(onClick = {println("botão clicado")}, colors = ButtonDefaults.buttonColors(contentColor = Color.LightGray)) {
-                Text("Previous")
-            Spacer(modifier = Modifier)
-            Button(onClick = {println("botão clicado")}, colors = ButtonDefaults.buttonColors(contentColor = Color.LightGray)){
-               Text("Next")
-            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                Button(
+                    onClick = {},
+                    colors = ButtonDefaults.buttonColors(contentColor = Color.LightGray)
+                ) {
+                    Text("Previous")
+                }
+                Spacer(modifier = Modifier.width(30.dp))
+                Button(
+                    onClick = { },
+                    colors = ButtonDefaults.buttonColors(contentColor = Color.LightGray)
+                ) {
+                    Text("Next")
+                }
             }
 
 
