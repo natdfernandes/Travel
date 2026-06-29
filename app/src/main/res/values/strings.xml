@@ -2,8 +2,8 @@
     <string name="app_name">Travel</string>
     <string name="new_york">New York</string>
     <string name="new_york_description">New york is a amazing city in USA.</string>
-    <string name="eifel">New York</string>
-    <string name="eifel_description">Paris is a amazing city in France.</string>
-    <string name="england">New York</string>
-    <string name="england_description">Amazing country.</string>
+    <string name="eifel">Paris</string>
+    <string name="eifel_description">Eiffel is localized from France.</string>
+    <string name="england">England</string>
+    <string name="england_description">England ia a Amazing country.</string>
 </resources>

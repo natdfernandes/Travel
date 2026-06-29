@@ -65,8 +65,10 @@ class MainActivity : ComponentActivity() {
 
             val descricao = if(estado == 0){
                 R.string.new_york
-            } else{
+            } else if (estado == 1){
                 R.string.eifel
+            } else{
+                R.string.england
             }
 
             Image(
