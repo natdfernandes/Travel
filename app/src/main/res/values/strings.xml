@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">Travel</string>
     <string name="new_york">New York</string>
+    <string name="new_york_description">New york is a amazing city in USA.</string>
 </resources>
