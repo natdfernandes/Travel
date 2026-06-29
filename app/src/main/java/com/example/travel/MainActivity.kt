@@ -18,7 +18,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
@@ -53,7 +55,10 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     fun Travel() {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(modifier = Modifier
+            .verticalScroll(rememberScrollState())
+            .padding(vertical = 50.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
             var estado by remember { mutableStateOf(0) }
 
             val image = if(estado == 0){
@@ -80,7 +85,7 @@ class MainActivity : ComponentActivity() {
                 R.string.england_description
             }
 
-            Spacer(modifier = Modifier.height(50.dp))
+
             Image(
                 painter = painterResource(image),
                 contentDescription = stringResource(R.string.new_york),
