@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -53,8 +54,9 @@ class MainActivity : ComponentActivity() {
                 painter = painterResource(R.drawable.new_york),
                 contentDescription = stringResource(R.string.new_york),
                 modifier = Modifier
+                    .shadow(8.dp)
                     .padding(40.dp)
-                    .background(Color.Green)
+                    .size(300.dp)
             )
             Spacer(modifier = Modifier.height(60.dp))
             Text(text = stringResource(R.string.new_york), color = Color.Black, fontSize = 24.sp, modifier = Modifier .width(300.dp) .height(100.dp) .background(color = Color.LightGray, shape = RoundedCornerShape(12.dp)).padding(12.dp), textAlign = TextAlign.Center)
