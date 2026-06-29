@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.w3c.dom.Text
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,12 +64,20 @@ class MainActivity : ComponentActivity() {
                 R.drawable.england
             }
 
-            val descricao = if(estado == 0){
+            val titulo = if(estado == 0){
                 R.string.new_york
             } else if (estado == 1){
                 R.string.eifel
             } else{
                 R.string.england
+            }
+
+            val descricao = if(estado == 0){
+                R.string.new_york_description
+            } else if (estado == 1){
+                R.string.eifel_description
+            } else{
+                R.string.england_description
             }
 
             Image(
@@ -80,7 +89,24 @@ class MainActivity : ComponentActivity() {
                     .size(300.dp)
             )
             Spacer(modifier = Modifier.height(60.dp))
-            Text(text = stringResource(descricao), color = Color.Black, fontSize = 24.sp, modifier = Modifier .width(300.dp) .height(100.dp) .background(color = Color.LightGray, shape = RoundedCornerShape(12.dp)).padding(12.dp), textAlign = TextAlign.Center)
+            Column(modifier = Modifier
+                .width(300.dp)
+                .height(100.dp)
+                .background(color = Color.LightGray, shape = RoundedCornerShape(12.dp))
+                .padding(12.dp)) {
+                Text(
+                    text = stringResource(titulo),
+                    color = Color.Black,
+                    fontSize = 24.sp,
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    textAlign = TextAlign.Center
+                )
+                Text(text = stringResource(descricao),
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    textAlign = TextAlign.Center)
+            }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                 Button(
                     onClick = {
